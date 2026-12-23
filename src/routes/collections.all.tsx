@@ -1,0 +1,4 @@
+import { createFileRoute,Link } from '@tanstack/react-router';
+import { store,money,pageHead } from '@/components/store/catalog';
+export const Route=createFileRoute('/collections/all')({head:()=>pageHead('Todos os produtos | CARBOX BRASIL','Explore todos os produtos da CARBOX BRASIL.'),component:Catalog});
+function Catalog(){return <main className="container py-8"><h1 className="store-heading">Todos os produtos</h1><div className="store-catalog">{store.products.map((p,i)=><Link className="store-card" key={p.slug} to="/products/$slug" params={{slug:decodeURIComponent(p.slug)}}><img src={p.image} alt={p.title} width="800" height="1000" loading={i===0?'eager':'lazy'} fetchPriority={i===0?'high':'auto'}/><div><h2>{p.title}</h2><del>{money(p.compare)}</del><strong>{money(p.price)}</strong><p>ou 12x de {money(p.installment)}</p></div></Link>)}</div></main>}
