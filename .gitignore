@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-ssr/
+.output/
+.tanstack/
+.nitro/
+.oj-cache/
+.wrangler/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+.dev.vars
+.DS_Store
