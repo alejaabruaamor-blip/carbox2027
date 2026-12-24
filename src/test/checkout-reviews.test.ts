@@ -36,3 +36,15 @@ describe('estrelas reais dos produtos', () => {
   expect(productReviewSummary('treeglow')).toBeNull();
  });
 });
+
+describe('fotos originais dos depoimentos', () => {
+ it('mantém a foto da Khayllane no seu depoimento do GelaCar', () => {
+  const review = checkoutReviewGroups([item('gelacar')])[0]!.reviews[0]!;
+  expect(review.author).toBe('Khayllane.teixera');
+  expect(review.images).toEqual(['https://bk-reviews.b-cdn.net/media/bjwdf1-7h.myshopify.com/reviews/images/c13015ca-990a-4b6a-b4e4-29b5fd6e2fd5.jpg']);
+ });
+ it('não copia as fotos do GelaCar para depoimentos de outro produto', () => {
+  const group = checkoutReviewGroups([item('gelatruck')])[0]!;
+  expect(group.reviews.every(review => !review.images?.length)).toBe(true);
+ });
+});

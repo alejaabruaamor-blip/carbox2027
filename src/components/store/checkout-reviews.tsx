@@ -1,7 +1,7 @@
 import importedReviews from './product-reviews.json';
 import type { CartItem, Product } from './catalog';
 
-type Review = { author: string; text: string; rating: number };
+type Review = { author: string; text: string; rating: number; images?: string[] };
 type ReviewSource = { sourceUrl: string; reviews: Review[] };
 const reviewsByProduct: Record<string, ReviewSource> = importedReviews;
 function normalizeSlug(slug: string) {
@@ -32,6 +32,7 @@ export function checkoutReviewGroups(items: CartItem[]) {
 }
 function ReviewCard({ review }: { review: Review }) {
  return <article className="checkout-review-card">
+  {!!review.images?.length && <div className="checkout-review-photos">{review.images.map((image, index) => <a key={image} href={image} target="_blank" rel="noopener noreferrer" aria-label={`Abrir foto ${index + 1} do depoimento de ${review.author}`}><img src={image} alt={`Foto ${index + 1} do depoimento de ${review.author}`} loading="lazy" decoding="async" width="400" height="300"/></a>)}</div>}
   <div className="checkout-review-stars" aria-label={`${review.rating} de 5 estrelas`}><span aria-hidden="true">{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span></div>
   <blockquote>{review.text}</blockquote><p className="checkout-review-author">{review.author}</p>
  </article>;
