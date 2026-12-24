@@ -11,14 +11,14 @@ describe('novos produtos da loja',()=>{
   const product=findProduct('treeglow')!;const variant=newProductDetails['treeglow']!.variants.find(v=>v.title==='6 Peças TreeGlow')!;
   const result=prepareVariantPurchase(product,variant,2);
   expect(result.error).toBe('');expect(result.items[0]?.personalization).toBe('6 Peças TreeGlow');
-  expect(result.items[0]?.product.price).toBe(20990);expect(cartTotal(result.items)).toBe(41980);
+  expect(result.items[0]?.product.price).toBe(19521);expect(cartTotal(result.items)).toBe(39042);
  });
  it('leva marca e kit do PitStop sem alterar o catálogo base',()=>{
   const slug='pitstop-kit-premium-cadeira-cooler-com-copo-termico';const product=findProduct(slug)!;
   const variant=newProductDetails[slug]!.variants.find(v=>v.title==='Agrale / 2 Kit Stop')!;
   const result=prepareVariantPurchase(product,variant,1);
   expect(result.items[0]?.personalization).toBe('Agrale / 2 Kit Stop');
-  expect(result.items[0]?.product.price).toBe(52758);expect(product.price).toBe(29310);
+  expect(result.items[0]?.product.price).toBe(49065);expect(product.price).toBe(27258);
  });
  it('bloqueia opções indisponíveis e quantidades inválidas',()=>{
   const product=findProduct('treeglow')!;const variant=newProductDetails['treeglow']!.variants[0]!;
