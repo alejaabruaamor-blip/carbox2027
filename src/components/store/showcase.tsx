@@ -1,12 +1,13 @@
 import { Link } from '@tanstack/react-router';
 import { store, money } from './catalog';
-import { newProductDetails } from './new-products';
-// Mesmo layout dos cartões da primeira seção da página inicial (imported-store.json).
-export function Novelties() {
- const products = store.products.filter(product => newProductDetails[product.slug]);
- return <section className="container py-8 md:py-12" id="novidades">
+import { mixProducts } from './new-products';
+// Vitrine principal: novidades misturadas aos produtos da promoção (a Linha Piscina segue em seção própria).
+const poolLine = ['aquaclean', 'aquaclean2', 'robo', 'dosador'];
+export function Showcase() {
+ const products = mixProducts(store.products.filter(product => !poolLine.includes(product.slug)));
+ return <section className="container py-8 md:py-12" id="mais-vendidos">
   <div className="mb-6 flex flex-col items-center text-center gap-2">
-   <h2 className="font-display text-2xl md:text-4xl">Novidades na loja</h2>
+   <h2 className="font-display text-2xl md:text-4xl">⏰ PROMOÇÃO DE NATAL 🔥</h2>
    <span className="h-1 w-12 rounded-full bg-accent"></span>
   </div>
   <div className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-5 lg:grid-cols-4">

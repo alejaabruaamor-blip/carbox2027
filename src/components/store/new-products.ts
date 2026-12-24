@@ -8,3 +8,9 @@ export function prepareVariantPurchase(product: Product, variant: ProductVariant
  if (!Number.isInteger(quantity) || quantity < 1) return { items: [], error: 'Escolha uma quantidade válida.' };
  return { items: [{ product: { ...product, price: variant.price, compare: Math.max(variant.price, variant.compare), image: variant.image }, quantity, personalization: variant.title === 'Default Title' ? '' : variant.title }], error: '' };
 }
+// Intercala novidades e demais produtos, começando por uma novidade.
+export function mixProducts(products: Product[]): Product[] {
+ const news = products.filter(product => newProductDetails[product.slug]);
+ const others = products.filter(product => !newProductDetails[product.slug]);
+ return Array.from({ length: Math.max(news.length, others.length) }, (_, i) => [news[i], others[i]]).flat().filter((product): product is Product => !!product);
+}
