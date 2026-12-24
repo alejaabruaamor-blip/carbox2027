@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkoutReviewGroups } from '../components/store/checkout-reviews';
+import { checkoutReviewGroups, productReviewSummary } from '../components/store/checkout-reviews';
 import { findProduct, type CartItem } from '../components/store/catalog';
 const item = (slug: string): CartItem => ({ product: findProduct(slug)!, quantity: 1, personalization: '' });
 describe('depoimentos do checkout', () => {
@@ -23,5 +23,16 @@ describe('depoimentos do checkout', () => {
   const encoded = 'ninoca%E2%84%A2-cama-infantil-dobravel-e-portatil-2-em-1-travesseiro-de-brinde';
   const selected = item(encoded);
   expect(checkoutReviewGroups([{ ...selected, product: { ...selected.product, slug: decodeURIComponent(encoded) } }])[0]?.reviews).toHaveLength(12);
+ });
+});
+
+describe('estrelas reais dos produtos', () => {
+ it('calcula a nota somente com os depoimentos do próprio produto', () => {
+  const group = checkoutReviewGroups([item('gelacar')])[0]!;
+  expect(productReviewSummary('gelacar')).toEqual({ count: 12, rating: group.reviews.reduce((sum, review) => sum + review.rating, 0) / 12 });
+ });
+ it('não mostra estrelas ou contagem inventadas para produtos sem depoimentos', () => {
+  expect(productReviewSummary('robo')).toBeNull();
+  expect(productReviewSummary('treeglow')).toBeNull();
  });
 });
