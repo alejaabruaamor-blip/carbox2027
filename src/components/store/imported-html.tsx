@@ -2,12 +2,13 @@ import parse, { domToReact, Element, type DOMNode, attributesToProps, type HTMLR
 import { Link } from '@tanstack/react-router';
 import type { ReactNode, MouseEvent } from 'react';
 import { useStore } from './store-context';
-export function ImportedHtml({html,customizer,gallery,rating}: {html:string;customizer?:ReactNode;gallery?:ReactNode;rating?:ReactNode}) {
+export function ImportedHtml({html,customizer,gallery,rating,highlights}: {html:string;customizer?:ReactNode;gallery?:ReactNode;rating?:ReactNode;highlights?:ReactNode}) {
  const {openCart,openMenu,items,ready} = useStore();
  const options: HTMLReactParserOptions = {replace(node) {
   if (!(node instanceof Element)) return;
   const a = node.attribs;
   if (node.name === 'img') { const props=attributesToProps(a); delete props['fetchpriority']; return <img {...props} fetchPriority={a['fetchpriority'] === 'high' ? 'high' : a['fetchpriority'] === 'low' ? 'low' : 'auto'} />; }
+  if (a['id'] === 'mais-vendidos' && highlights) return <>{highlights}<section {...attributesToProps(a)}>{domToReact(node.children as DOMNode[], options)}</section></>;
   if (a['data-product-rating'] !== undefined) return <>{rating}</>;
   if (a['data-gallery-track'] !== undefined && gallery) return <>{gallery}</>;
   if (a['data-customizer'] !== undefined) return <>{customizer}</>;
