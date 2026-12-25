@@ -1,0 +1,628 @@
+{
+  "gelacar": [
+    {
+      "id": "51382203515042",
+      "title": "Default Title"
+    }
+  ],
+  "gelatruck": [
+    {
+      "id": "51382203842722",
+      "title": "Default Title"
+    }
+  ],
+  "aquajet-jet-inflavel-infantil-motorizado-colete-salva-vidas": [
+    {
+      "id": "51382203875490",
+      "title": "Default Title"
+    }
+  ],
+  "aquakids-jet-inflavel-infantil-com-motor-colete-de-brinde": [
+    {
+      "id": "51382203908258",
+      "title": "Default Title"
+    }
+  ],
+  "guarda-sol-flutuante-para-piscina-2-13m-com-porta-copos-bolsa-de-transporte": [
+    {
+      "id": "51382203973794",
+      "title": "Default Title"
+    }
+  ],
+  "abridor-de-cerveja-canhao": [
+    {
+      "id": "51382204006562",
+      "title": "Default Title"
+    }
+  ],
+  "umidcar": [
+    {
+      "id": "51382204039330",
+      "title": "Default Title"
+    }
+  ],
+  "autocharge-carregador-sem-fio-carro-personalizado": [
+    {
+      "id": "51382204104866",
+      "title": "Default Title"
+    }
+  ],
+  "lulu-pelucia-anda-e-late": [
+    {
+      "id": "51382204137634",
+      "title": "Default Title"
+    }
+  ],
+  "livro-falante-bilingue-portugues-e-ingles": [
+    {
+      "id": "51382204170402",
+      "title": "Default Title"
+    }
+  ],
+  "ninoca%E2%84%A2-cama-infantil-dobravel-e-portatil-2-em-1-travesseiro-de-brinde": [
+    {
+      "id": "51382204203170",
+      "title": "Default Title"
+    }
+  ],
+  "aquaclean": [
+    {
+      "id": "51382204268706",
+      "title": "Default Title"
+    }
+  ],
+  "aquaclean2": [
+    {
+      "id": "51382204301474",
+      "title": "Default Title"
+    }
+  ],
+  "robo": [
+    {
+      "id": "51382204334242",
+      "title": "Default Title"
+    }
+  ],
+  "dosador": [
+    {
+      "id": "51382204367010",
+      "title": "Default Title"
+    }
+  ],
+  "treeglow": [
+    {
+      "id": "51382204399778",
+      "title": "5 Peças TreeGlow"
+    },
+    {
+      "id": "51382204432546",
+      "title": "6 Peças TreeGlow"
+    },
+    {
+      "id": "51382204465314",
+      "title": "7 Peças TreeGlow"
+    }
+  ],
+  "caixa-termica-eletrica-com-rodas-versatemp™-33-litros": [
+    {
+      "id": "51382204498082",
+      "title": "Default Title"
+    }
+  ],
+  "caixa-termica-sunset-glide-de-104-litros": [
+    {
+      "id": "51382204530850",
+      "title": "Default Title"
+    }
+  ],
+  "cooler-com-som-embutido-kooltunes®": [
+    {
+      "id": "51382204563618",
+      "title": "Jade"
+    },
+    {
+      "id": "51382204596386",
+      "title": "Americana"
+    },
+    {
+      "id": "51382204629154",
+      "title": "Rosa Fizz"
+    },
+    {
+      "id": "51382204661922",
+      "title": "Lilás"
+    },
+    {
+      "id": "51382204694690",
+      "title": "Estrela vermelha"
+    },
+    {
+      "id": "51382204727458",
+      "title": "Branco"
+    },
+    {
+      "id": "51382204760226",
+      "title": "Amarelo"
+    },
+    {
+      "id": "51382204792994",
+      "title": "Branco - Personalizado"
+    }
+  ],
+  "caixa-termica-latitude-57-litros-com-rodas": [
+    {
+      "id": "51382204858530",
+      "title": "Azul"
+    },
+    {
+      "id": "51382204891298",
+      "title": "Vermelho"
+    }
+  ],
+  "cooler-igloo-com-rodas": [
+    {
+      "id": "51382204924066",
+      "title": "50 Litros / Carvão Jet"
+    },
+    {
+      "id": "51382204956834",
+      "title": "50 Litros / Americana"
+    },
+    {
+      "id": "51382204989602",
+      "title": "50 Litros / Esportista"
+    },
+    {
+      "id": "51382205022370",
+      "title": "50 Litros / Azul moderno"
+    },
+    {
+      "id": "51382205055138",
+      "title": "50 Litros / Carbonita"
+    },
+    {
+      "id": "51382205087906",
+      "title": "50 Litros / Onda"
+    },
+    {
+      "id": "51382205120674",
+      "title": "50 Litros / Osso"
+    },
+    {
+      "id": "51382205153442",
+      "title": "50 Litros / Verde-oliva/Preto"
+    },
+    {
+      "id": "51382205186210",
+      "title": "50 Litros / Verde-spruce"
+    },
+    {
+      "id": "51382205218978",
+      "title": "50 Litros / Vermelho industrial"
+    },
+    {
+      "id": "51382205251746",
+      "title": "60 Litros / Carvão Jet"
+    },
+    {
+      "id": "51382205284514",
+      "title": "60 Litros / Americana"
+    },
+    {
+      "id": "51382205317282",
+      "title": "60 Litros / Esportista"
+    },
+    {
+      "id": "51382205350050",
+      "title": "60 Litros / Azul moderno"
+    },
+    {
+      "id": "51382205382818",
+      "title": "60 Litros / Carbonita"
+    },
+    {
+      "id": "51382205415586",
+      "title": "60 Litros / Onda"
+    },
+    {
+      "id": "51382205448354",
+      "title": "60 Litros / Osso"
+    },
+    {
+      "id": "51382205481122",
+      "title": "60 Litros / Verde-oliva/Preto"
+    },
+    {
+      "id": "51382205513890",
+      "title": "60 Litros / Verde-spruce"
+    },
+    {
+      "id": "51382205546658",
+      "title": "60 Litros / Vermelho industrial"
+    },
+    {
+      "id": "51382205579426",
+      "title": "70 Litros / Carvão Jet"
+    },
+    {
+      "id": "51382205612194",
+      "title": "70 Litros / Americana"
+    },
+    {
+      "id": "51382205644962",
+      "title": "70 Litros / Esportista"
+    },
+    {
+      "id": "51382205677730",
+      "title": "70 Litros / Azul moderno"
+    },
+    {
+      "id": "51382205710498",
+      "title": "70 Litros / Carbonita"
+    },
+    {
+      "id": "51382205743266",
+      "title": "70 Litros / Onda"
+    },
+    {
+      "id": "51382205776034",
+      "title": "70 Litros / Osso"
+    },
+    {
+      "id": "51382205808802",
+      "title": "70 Litros / Verde-oliva/Preto"
+    },
+    {
+      "id": "51382205841570",
+      "title": "70 Litros / Verde-spruce"
+    },
+    {
+      "id": "51382205874338",
+      "title": "70 Litros / Vermelho industrial"
+    },
+    {
+      "id": "51382205907106",
+      "title": "90 Litros / Carvão Jet"
+    },
+    {
+      "id": "51382205939874",
+      "title": "90 Litros / Americana"
+    },
+    {
+      "id": "51382205972642",
+      "title": "90 Litros / Esportista"
+    },
+    {
+      "id": "51382206005410",
+      "title": "90 Litros / Azul moderno"
+    },
+    {
+      "id": "51382206038178",
+      "title": "90 Litros / Carbonita"
+    },
+    {
+      "id": "51382206070946",
+      "title": "90 Litros / Onda"
+    },
+    {
+      "id": "51382206103714",
+      "title": "90 Litros / Osso"
+    },
+    {
+      "id": "51382206136482",
+      "title": "90 Litros / Verde-oliva/Preto"
+    },
+    {
+      "id": "51382206169250",
+      "title": "90 Litros / Verde-spruce"
+    },
+    {
+      "id": "51382206202018",
+      "title": "90 Litros / Vermelho industrial"
+    }
+  ],
+  "caixa-termica-com-rodinhas-tag-along-too-spinner": [
+    {
+      "id": "51382206234786",
+      "title": "Verde-azulado Lagoa"
+    }
+  ],
+  "agromax-o-cortador-de-grama-agro-c-controle-remoto": [
+    {
+      "id": "51382206267554",
+      "title": "1 AgroMax"
+    },
+    {
+      "id": "51382206300322",
+      "title": "2 AgroMax"
+    }
+  ],
+  "pitstop-kit-premium-cadeira-cooler-com-copo-termico": [
+    {
+      "id": "51382206333090",
+      "title": "Agrale / 1 Kit Stop"
+    },
+    {
+      "id": "51382206365858",
+      "title": "Agrale / 2 Kit Stop"
+    },
+    {
+      "id": "51382206398626",
+      "title": "Byd / 1 Kit Stop"
+    },
+    {
+      "id": "51382206431394",
+      "title": "Byd / 2 Kit Stop"
+    },
+    {
+      "id": "51382206464162",
+      "title": "Caoa Cherry / 1 Kit Stop"
+    },
+    {
+      "id": "51382206496930",
+      "title": "Caoa Cherry / 2 Kit Stop"
+    },
+    {
+      "id": "51382206529698",
+      "title": "CASE IH / 1 Kit Stop"
+    },
+    {
+      "id": "51382206562466",
+      "title": "CASE IH / 2 Kit Stop"
+    },
+    {
+      "id": "51382206595234",
+      "title": "CAT / 1 Kit Stop"
+    },
+    {
+      "id": "51382206628002",
+      "title": "CAT / 2 Kit Stop"
+    },
+    {
+      "id": "51382206660770",
+      "title": "Chevrolet / 1 Kit Stop"
+    },
+    {
+      "id": "51382206693538",
+      "title": "Chevrolet / 2 Kit Stop"
+    },
+    {
+      "id": "51382206726306",
+      "title": "Citroen / 1 Kit Stop"
+    },
+    {
+      "id": "51382206759074",
+      "title": "Citroen / 2 Kit Stop"
+    },
+    {
+      "id": "51382206791842",
+      "title": "Dodge / 1 Kit Stop"
+    },
+    {
+      "id": "51382206824610",
+      "title": "Dodge / 2 Kit Stop"
+    },
+    {
+      "id": "51382206857378",
+      "title": "Fiat / 1 Kit Stop"
+    },
+    {
+      "id": "51382206890146",
+      "title": "Fiat / 2 Kit Stop"
+    },
+    {
+      "id": "51382206922914",
+      "title": "Ford / 1 Kit Stop"
+    },
+    {
+      "id": "51382206955682",
+      "title": "Ford / 2 Kit Stop"
+    },
+    {
+      "id": "51382206988450",
+      "title": "Foton / 1 Kit Stop"
+    },
+    {
+      "id": "51382207021218",
+      "title": "Foton / 2 Kit Stop"
+    },
+    {
+      "id": "51382207053986",
+      "title": "GAC / 1 Kit Stop"
+    },
+    {
+      "id": "51382207086754",
+      "title": "GAC / 2 Kit Stop"
+    },
+    {
+      "id": "51382207119522",
+      "title": "GEELY / 1 Kit Stop"
+    },
+    {
+      "id": "51382207152290",
+      "title": "GEELY / 2 Kit Stop"
+    },
+    {
+      "id": "51382207185058",
+      "title": "GMC / 1 Kit Stop"
+    },
+    {
+      "id": "51382207217826",
+      "title": "GMC / 2 Kit Stop"
+    },
+    {
+      "id": "51382207250594",
+      "title": "GWM / 1 Kit Stop"
+    },
+    {
+      "id": "51382207283362",
+      "title": "GWM / 2 Kit Stop"
+    },
+    {
+      "id": "51382207316130",
+      "title": "Honda / 1 Kit Stop"
+    },
+    {
+      "id": "51382207348898",
+      "title": "Honda / 2 Kit Stop"
+    },
+    {
+      "id": "51382207381666",
+      "title": "HyundaI / 1 Kit Stop"
+    },
+    {
+      "id": "51382207414434",
+      "title": "HyundaI / 2 Kit Stop"
+    },
+    {
+      "id": "51382207447202",
+      "title": "JAC / 1 Kit Stop"
+    },
+    {
+      "id": "51382207479970",
+      "title": "JAC / 2 Kit Stop"
+    },
+    {
+      "id": "51382207512738",
+      "title": "JEEP / 1 Kit Stop"
+    },
+    {
+      "id": "51382207545506",
+      "title": "JEEP / 2 Kit Stop"
+    },
+    {
+      "id": "51382207578274",
+      "title": "John Deere / 1 Kit Stop"
+    },
+    {
+      "id": "51382207611042",
+      "title": "John Deere / 2 Kit Stop"
+    },
+    {
+      "id": "51382207643810",
+      "title": "Mahindra / 1 Kit Stop"
+    },
+    {
+      "id": "51382207676578",
+      "title": "Mahindra / 2 Kit Stop"
+    },
+    {
+      "id": "51382207709346",
+      "title": "Mazda / 1 Kit Stop"
+    },
+    {
+      "id": "51382207742114",
+      "title": "Mazda / 2 Kit Stop"
+    },
+    {
+      "id": "51382207774882",
+      "title": "Mitsubishi / 1 Kit Stop"
+    },
+    {
+      "id": "51382207807650",
+      "title": "Mitsubishi / 2 Kit Stop"
+    },
+    {
+      "id": "51382207840418",
+      "title": "New Holland / 1 Kit Stop"
+    },
+    {
+      "id": "51382207873186",
+      "title": "New Holland / 2 Kit Stop"
+    },
+    {
+      "id": "51382207905954",
+      "title": "Nissan / 1 Kit Stop"
+    },
+    {
+      "id": "51382207938722",
+      "title": "Nissan / 2 Kit Stop"
+    },
+    {
+      "id": "51382207971490",
+      "title": "Omoda Jaecoo / 1 Kit Stop"
+    },
+    {
+      "id": "51382208004258",
+      "title": "Omoda Jaecoo / 2 Kit Stop"
+    },
+    {
+      "id": "51382208037026",
+      "title": "Peugeot / 1 Kit Stop"
+    },
+    {
+      "id": "51382208069794",
+      "title": "Peugeot / 2 Kit Stop"
+    },
+    {
+      "id": "51382208102562",
+      "title": "RAM / 1 Kit Stop"
+    },
+    {
+      "id": "51382208135330",
+      "title": "RAM / 2 Kit Stop"
+    },
+    {
+      "id": "51382208168098",
+      "title": "Renault / 1 Kit Stop"
+    },
+    {
+      "id": "51382208200866",
+      "title": "Renault / 2 Kit Stop"
+    },
+    {
+      "id": "51382208233634",
+      "title": "Riddara / 1 Kit Stop"
+    },
+    {
+      "id": "51382208266402",
+      "title": "Riddara / 2 Kit Stop"
+    },
+    {
+      "id": "51382208299170",
+      "title": "SsangYong / 1 Kit Stop"
+    },
+    {
+      "id": "51382208331938",
+      "title": "SsangYong / 2 Kit Stop"
+    },
+    {
+      "id": "51382208364706",
+      "title": "Toyota / 1 Kit Stop"
+    },
+    {
+      "id": "51382208397474",
+      "title": "Toyota / 2 Kit Stop"
+    },
+    {
+      "id": "51382208430242",
+      "title": "Volkswagen / 1 Kit Stop"
+    },
+    {
+      "id": "51382208463010",
+      "title": "Volkswagen / 2 Kit Stop"
+    }
+  ],
+  "capa": [
+    {
+      "id": "51382208495778",
+      "title": "1 unidade"
+    }
+  ],
+  "upsell-kit-6-copos-termicos-personalizados": [
+    {
+      "id": "51382208528546",
+      "title": "Default Title"
+    }
+  ],
+  "maqbar-dispenser-de-bebidas-retroescavadeira": [
+    {
+      "id": "51382208561314",
+      "title": "1 unidade"
+    },
+    {
+      "id": "51382208594082",
+      "title": "2 unidades"
+    }
+  ]
+}
