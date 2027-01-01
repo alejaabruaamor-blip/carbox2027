@@ -1,33 +1,78 @@
-import { useState } from 'react';
+import { useState, type FormEvent, type InputHTMLAttributes } from 'react';
 import { Link } from '@tanstack/react-router';
-import { CreditCard, LockKeyhole, ArrowLeft, Diamond } from 'lucide-react';
+import { LockKeyhole } from 'lucide-react';
 import { useStore } from './store-context';
 import { cartTotal, money, store } from './catalog';
-import { CheckoutReviews, RatingSummary } from './checkout-reviews';
-import { createShopifyCheckoutUrl } from './shopify-checkout';
-import { buildOrder, withShopifyPrefill, ORDER_KEY, type OrderForm } from './order';
+import { CheckoutReviews } from './checkout-reviews';
+import { buildOrder, ORDER_KEY, type OrderForm } from './order';
 
 const logo=store.header.match(/<img[^>]+src="([^"]+)"/)?.[1]??'/favicon.png';
-function Field({label,name,placeholder='',type='text',disabled=false,autoComplete}:{name?:string;label:string;placeholder?:string;type?:string;disabled?:boolean;autoComplete?:string}) {return <label className="checkout-field">{label}<input name={name} type={type} placeholder={placeholder} disabled={disabled} {...(autoComplete?{autoComplete}:{})}/></label>;}
+const states='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+function Field({label,optional=false,...input}:{label:string;optional?:boolean}&InputHTMLAttributes<HTMLInputElement>) {
+ return <label className="co-field"><input placeholder=" " required={!optional} {...input}/><span>{label}{optional&&' (opcional)'}</span></label>;
+}
+
 export function CheckoutPage() {
  const {checkoutItems,updateCheckoutQuantity,ready}=useStore();
- const [method,setMethod]=useState<'pix'|'card'>('card');
- const [cep,setCep]=useState('');
+ const [method,setMethod]=useState<'card'|'pix'>('pix');
  const [expanded,setExpanded]=useState(false);
- const [checkoutError,setCheckoutError]=useState('');
- function finishCheckout() {
-  try {
-   setCheckoutError('');
-   const form: OrderForm = Object.fromEntries([...document.querySelectorAll<HTMLInputElement>('.checkout-form input[name]')].map(input => [input.name, input.value.trim()]));
-   const url = withShopifyPrefill(createShopifyCheckoutUrl(checkoutItems), form);
-   try { localStorage.setItem(ORDER_KEY, JSON.stringify(buildOrder(form, checkoutItems, method))); } catch { /* navegador sem armazenamento: o pagamento segue */ }
-   window.location.assign(url);
-  } catch (error) {
-   setCheckoutError(error instanceof Error ? error.message : 'Não foi possível abrir o checkout da Shopify.');
-  }
- }
+ const [error,setError]=useState('');
  const total=cartTotal(checkoutItems);
- const count=checkoutItems.reduce((sum,item)=>sum+item.quantity,0);
- const summary=<><h2>Resumo do pedido ({count})</h2><div className="checkout-products">{checkoutItems.map((item,index)=><article key={item.product.slug+item.personalization+index} className="checkout-product"><div className="checkout-product-photo"><img src={item.product.image} alt={item.product.title} width="60" height="60"/><span>{item.quantity}</span></div><div className="checkout-product-info"><strong>{item.product.title}</strong><RatingSummary slug={item.product.slug}/><p>{item.quantity} {item.quantity===1?'unidade':'unidades'}</p>{item.personalization&&<p className="checkout-personalization">{item.personalization}</p>}<div className="checkout-quantity"><button type="button" aria-label={`Diminuir quantidade do item ${index+1}`} disabled={item.quantity===1} onClick={()=>updateCheckoutQuantity(index,item.quantity-1)}>−</button><output>{item.quantity}</output><button type="button" aria-label={`Aumentar quantidade do item ${index+1}`} onClick={()=>updateCheckoutQuantity(index,item.quantity+1)}>+</button></div></div><strong className="checkout-product-price">{money(item.product.price*item.quantity)}</strong></article>)}</div><dl className="checkout-totals"><div><dt>Produtos</dt><dd>{money(total)}</dd></div><div><dt>Frete</dt><dd>A calcular</dd></div><div className="checkout-total"><dt>Subtotal</dt><dd>{money(total)}</dd></div></dl></>;
- return <div className="checkout-page"><header className="checkout-header"><Link to="/" aria-label="CARBOX BRASIL — Início"><img src={logo} alt="CARBOX BRASIL" width="80" height="48"/></Link><span><LockKeyhole size={19}/><span>CHECKOUT<br/><strong>PRÉVIA SEM COBRANÇA</strong></span></span></header><div className="checkout-banner">FINALIZANDO SEU PEDIDO ENVIAMOS O SEU CÓDIGO DE RASTREIO POR E-MAIL<br/>TROCAS E DEVOLUÇÕES ATÉ 7 DIAS<br/>ENVIAMOS PARA TODO BRASIL</div>{!ready?<div className="checkout-empty">Carregando seu pedido…</div>:!checkoutItems.length?<main className="checkout-empty"><h1>Nenhum produto selecionado</h1><p>Escolha um produto e clique em Comprar agora para abrir o checkout com a sua personalização.</p><Link to="/collections/all">Ver produtos</Link></main>:<main className="checkout-layout"><div className="checkout-mobile-summary"><button type="button" aria-expanded={expanded} onClick={()=>setExpanded(value=>!value)}>Resumo do pedido ({count}) <strong>{money(total)} {expanded?'⌃':'⌄'}</strong></button>{expanded&&<div>{summary}</div>}</div><div className="checkout-form"><Link className="checkout-back" to="/products/$slug" params={{slug:checkoutItems[0]?.product.slug??'gelacar'}}><ArrowLeft size={14}/> Voltar ao produto</Link><section><h1>Identificação</h1><p>Preencha seus dados para envio do pedido.</p><Field name="nome" label="Nome completo" placeholder="Digite seu nome completo" autoComplete="name"/><Field name="email" label="E-mail" type="email" placeholder="Digite seu e-mail" autoComplete="email"/><div className="checkout-field-row"><Field name="cpf" label="CPF · para emitir a nota fiscal" placeholder="000.000.000-00"/><Field name="telefone" label="Celular/WhatsApp" placeholder="(00) 00000-0000" autoComplete="tel"/></div></section><section><h2>Entrega</h2><p>Informe o endereço onde quer receber.</p><label className="checkout-field checkout-cep">CEP<input name="cep" placeholder="00000-000" autoComplete="postal-code" inputMode="numeric" value={cep} maxLength={9} onChange={e=>setCep(e.target.value.replace(/[^\d-]/g,''))}/></label>{cep.replace(/\D/g,'').length===8?<><Field name="rua" label="Endereço" autoComplete="street-address"/><div className="checkout-field-row"><Field name="numero" label="Nº"/><Field name="bairro" label="Bairro"/></div><Field name="complemento" label="Complemento (opcional)"/><div className="checkout-field-row"><Field name="cidade" label="Cidade" autoComplete="address-level2"/><Field name="uf" label="UF" placeholder="SP" autoComplete="address-level1"/></div><div className="checkout-delivery-note">As opções e o valor do frete serão calculados quando o serviço de entrega estiver conectado.</div></>:<div className="checkout-delivery-note">Informe o CEP para ver as opções de frete.</div>}</section><section><h2>Pagamento</h2><p>Escolha a forma de pagamento.</p><div className="checkout-methods"><button type="button" aria-pressed={method==='pix'} onClick={()=>setMethod('pix')}><Diamond size={20}/>Pix</button><button type="button" aria-pressed={method==='card'} onClick={()=>setMethod('card')}><CreditCard size={20}/>Cartão</button></div>{method==='card'?<fieldset className="checkout-card-fields" disabled><legend className="sr-only">Dados do cartão indisponíveis nesta prévia</legend><Field label="Número do cartão" placeholder="0000 0000 0000 0000" disabled/><div className="checkout-field-row"><Field label="Validade" placeholder="MM/AA" disabled/><Field label="CVV" placeholder="000" disabled/></div><Field label="Nome impresso no cartão" disabled/><Field label="CPF do titular do cartão" disabled/><label className="checkout-field">Parcelas<select disabled><option>Disponível após conectar o pagamento</option></select></label></fieldset>:<div className="checkout-delivery-note">O código Pix será gerado após conectar o serviço de pagamento. Nenhum Pix é gerado nesta prévia.</div>}<p className="checkout-preview-notice" role="status">Você será direcionado ao checkout seguro da CARBOX BRASIL na Shopify para informar seus dados de entrega e concluir o pagamento.</p>{checkoutError&&<p className="store-error" role="alert">{checkoutError}</p>}<button type="button" className="checkout-finish" onClick={finishCheckout}>Continuar para pagamento seguro</button></section><p><a className="checkout-back" href="/meu-pedido.html">Acompanhar meu pedido</a></p><CheckoutReviews items={checkoutItems}/></div><aside className="checkout-summary" aria-label="Resumo do pedido">{summary}</aside></main>}</div>;
+ function finish(event:FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const data=Object.fromEntries([...new FormData(event.currentTarget)].map(([key,value])=>[key,String(value).trim()])) as Record<string,string>;
+  const form:OrderForm={...data,nome:[data.nome,data.sobrenome].filter(Boolean).join(' ')};
+  try { localStorage.setItem(ORDER_KEY,JSON.stringify(buildOrder(form,checkoutItems,method))); }
+  catch { setError('Não foi possível salvar o pedido neste navegador.'); return; }
+  window.location.assign('/meu-pedido.html?abrir=1');
+ }
+ const summary=<>
+  <ul className="co-items">{checkoutItems.map((item,index)=><li key={item.product.slug+item.personalization+index}>
+   <div className="co-thumb"><img src={item.product.image} alt="" width="64" height="64"/><span>{item.quantity}</span></div>
+   <div className="co-item-info"><p>{item.product.title}</p>{item.personalization&&<small>{item.personalization}</small>}
+    <div className="co-quantity"><button type="button" aria-label={`Diminuir quantidade do item ${index+1}`} disabled={item.quantity===1} onClick={()=>updateCheckoutQuantity(index,item.quantity-1)}>−</button><output>{item.quantity}</output><button type="button" aria-label={`Aumentar quantidade do item ${index+1}`} onClick={()=>updateCheckoutQuantity(index,item.quantity+1)}>+</button></div>
+   </div>
+   <strong>{money(item.product.price*item.quantity)}</strong>
+  </li>)}</ul>
+  <dl className="co-totals"><div><dt>Subtotal</dt><dd>{money(total)}</dd></div><div><dt>Frete</dt><dd className="co-mute">A calcular</dd></div><div className="co-total"><dt>Total</dt><dd><small>BRL</small> {money(total)}</dd></div></dl>
+ </>;
+ const option=(value:'pix'|'card',label:string,detail:string)=><div className="co-option" data-selected={method===value}>
+  <label><input type="radio" name="pagamento" checked={method===value} onChange={()=>setMethod(value)}/>{label}</label>
+  {method===value&&<p>{detail}</p>}
+ </div>;
+ return <div className="co">
+  <header className="co-header"><Link to="/" aria-label="CARBOX BRASIL — Início"><img src={logo} alt="CARBOX BRASIL" width="80" height="48"/></Link><LockKeyhole size={20} aria-hidden="true"/></header>
+  {!ready?<div className="co-empty">Carregando seu pedido…</div>:!checkoutItems.length?<main className="co-empty"><h1>Nenhum produto selecionado</h1><p>Escolha um produto e clique em Comprar agora.</p><Link to="/collections/all">Ver produtos</Link></main>:
+  <main className="co-layout">
+   <div className="co-mobile-summary"><button type="button" aria-expanded={expanded} onClick={()=>setExpanded(value=>!value)}><span>{expanded?'Ocultar':'Mostrar'} resumo do pedido {expanded?'⌃':'⌄'}</span><strong>{money(total)}</strong></button>{expanded&&<div>{summary}</div>}</div>
+   <div className="co-main">
+    <form onSubmit={finish}>
+     <h2>Contato</h2>
+     <Field name="email" type="email" label="E-mail" autoComplete="email"/>
+     <h2>Entrega</h2>
+     <label className="co-field co-select"><select name="pais" defaultValue="BR"><option value="BR">Brasil</option></select><span>País/Região</span></label>
+     <div className="co-row"><Field name="nome" label="Nome" autoComplete="given-name"/><Field name="sobrenome" label="Sobrenome" autoComplete="family-name"/></div>
+     <Field name="cpf" label="CPF" inputMode="numeric" pattern="\d{3}\.?\d{3}\.?\d{3}-?\d{2}" title="Digite os 11 números do CPF" maxLength={14}/>
+     <Field name="cep" label="CEP" inputMode="numeric" autoComplete="postal-code" pattern="\d{5}-?\d{3}" title="Digite os 8 números do CEP" maxLength={9}/>
+     <Field name="rua" label="Endereço" autoComplete="address-line1"/>
+     <div className="co-row"><Field name="numero" label="Número"/><Field name="complemento" label="Complemento" optional autoComplete="address-line2"/></div>
+     <Field name="bairro" label="Bairro"/>
+     <div className="co-row"><Field name="cidade" label="Cidade" autoComplete="address-level2"/><label className="co-field co-select"><select name="uf" required defaultValue="" autoComplete="address-level1"><option value="" disabled>Selecione</option>{states.map(uf=><option key={uf}>{uf}</option>)}</select><span>Estado</span></label></div>
+     <Field name="telefone" type="tel" label="Telefone / WhatsApp" autoComplete="tel"/>
+     <h3>Forma de frete</h3>
+     <div className="co-note">O valor e o prazo do frete ainda não são calculados nesta página.</div>
+     <h2>Pagamento</h2>
+     <div className="co-options">
+      {option('pix','Pix','O código Pix ainda não é gerado aqui. Nenhum valor é cobrado.')}
+      {option('card','Cartão de crédito','O pagamento com cartão ainda não está conectado. Nenhum valor é cobrado.')}
+     </div>
+     {error&&<p className="store-error" role="alert">{error}</p>}
+     <button type="submit" className="co-pay">Finalizar pedido</button>
+     <p className="co-mute co-after">Seu pedido fica registrado como aguardando pagamento.</p>
+    </form>
+    <CheckoutReviews items={checkoutItems}/>
+   </div>
+   <aside className="co-summary" aria-label="Resumo do pedido"><div>{summary}</div></aside>
+  </main>}
+ </div>;
 }

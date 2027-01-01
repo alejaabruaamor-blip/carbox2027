@@ -111,5 +111,6 @@ busca.onsubmit=e=>{e.preventDefault();const ok=!!atual&&q.value.trim().toUpperCa
 entrar.onclick=()=>{codigo.textContent=atual;login.hidden=true;main.hidden=false;sair.hidden=false};
 copiarNovo.onclick=()=>{const falhou=()=>erro.textContent='Selecione o código para copiar.';navigator.clipboard?navigator.clipboard.writeText(atual).then(()=>erro.textContent='Código copiado.',falhou):falhou()};
 sair.onclick=inicio;inicio();
+if(pedido&&new URLSearchParams(location.search).has("abrir")){q.value=atual;entrar.disabled=false;entrar.click()}
 copiar.addEventListener('click',()=>{navigator.clipboard?.writeText(codigo.textContent).catch(()=>{aviso.textContent='Selecione o código para copiar.'})});
 </script></body></html>

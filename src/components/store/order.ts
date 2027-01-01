@@ -20,22 +20,3 @@ export function buildOrder(form: OrderForm, items: CartItem[], method: 'pix'|'ca
   items: items.map(({ product, quantity, personalization }) => ({ name: product.title, image: product.image, price: product.price, quantity, variant: personalization ?? '' })),
  };
 }
-
-// Preenche o checkout da Shopify com o que o cliente já digitou aqui.
-export function withShopifyPrefill(checkoutUrl: string, form: OrderForm) {
- const url = new URL(checkoutUrl);
- const [first = '', ...rest] = (form.nome ?? '').trim().split(/\s+/);
- const fields: [string, string|undefined][] = [
-  ['checkout[email]', form.email],
-  ['checkout[shipping_address][first_name]', first],
-  ['checkout[shipping_address][last_name]', rest.join(' ')],
-  ['checkout[shipping_address][address1]', [form.rua, form.numero].filter(Boolean).join(', ')],
-  ['checkout[shipping_address][address2]', [form.complemento, form.bairro].filter(Boolean).join(' - ')],
-  ['checkout[shipping_address][city]', form.cidade],
-  ['checkout[shipping_address][province]', form.uf?.toUpperCase()],
-  ['checkout[shipping_address][zip]', form.cep],
-  ['checkout[shipping_address][phone]', form.telefone],
- ];
- for (const [key, value] of fields) if (value?.trim()) url.searchParams.set(key, value.trim());
- return url.toString();
-}
