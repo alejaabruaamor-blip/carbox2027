@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu pedido</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f3f5;--card:#fff;--soft:#f0f1f3;--line:#d9dbe0;--text:#24262b;--mute:#686c75;--accent:#c2480a;--ok:#2e7d32;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.6 Roboto,system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:20px 14px;display:grid;gap:14px}
+section{background:var(--card);border-radius:6px;border:1px solid var(--line);padding:20px;min-width:0}
+h1{font-size:26px}h2{font-size:16px;margin-bottom:10px}
+.mute{color:var(--mute)}.ok{color:var(--ok)}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+button{font:600 13px Roboto,system-ui,sans-serif;color:var(--text);background:transparent;border:1px solid var(--accent);border-radius:4px;padding:9px 18px;cursor:pointer}
+button.cheio{background:var(--accent);color:#fff}
+button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.box{background:var(--soft);border-radius:6px;padding:14px;overflow-wrap:anywhere}
+.valores{margin:16px 0 0 auto;max-width:320px}
+.total{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;font-size:20px;font-weight:700}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);margin:8px 0}
+li{text-align:center;position:relative;font-size:12px;color:var(--mute)}
+li i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 8px;border-radius:50%;background:var(--soft);border:2px solid var(--line);font-style:normal;font-size:17px;position:relative;z-index:1}
+li+li::before{content:"";position:absolute;top:19px;right:50%;width:100%;height:3px;background:var(--line)}
+li.feito{color:var(--text)}li.feito i{background:var(--ok);border-color:var(--ok);color:#fff}
+li.feito::before{background:var(--ok)!important}
+li.agora{color:var(--text)}li.agora i{border-color:var(--ok);box-shadow:0 0 0 5px #2e7d3233}
+li.agora::before{background:var(--ok)!important}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.item span{font-size:30px}.item div{flex:1;min-width:0}
+#logs{margin-top:12px}
+#aviso{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:max-content;max-width:92%;background:var(--text);color:#fff;border-radius:6px;padding:10px 16px;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+@media(max-width:520px){li{font-size:10px}section{padding:15px}}
+header{background:var(--accent);color:#fff;padding:14px 20px;font-size:22px;font-weight:700}
+h1{font-size:22px}li i{font-weight:700}.item img{width:52px;height:52px;object-fit:contain;border:1px solid var(--line);border-radius:4px;background:#fff}
+[hidden]{display:none!important}
+#login{max-width:380px;margin:48px auto;width:calc(100% - 28px)}
+input{width:100%;font:15px Roboto,system-ui,sans-serif;padding:11px;margin:4px 0 12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--text)}
+header{display:flex;justify-content:space-between;align-items:center}header button{color:#fff;border-color:#fff}
+#codigo{font-size:22px;letter-spacing:1px;overflow-wrap:anywhere}
+button:disabled{opacity:.45;cursor:not-allowed}
+</style></head><body><header>CARBOX BRASIL<button id="sair" hidden>Sair</button></header>
+<section id="login"><h2>Acompanhe seu pedido</h2><p class="mute">Código do seu pedido</p>
+<p><b id="novo" style="font-size:22px;overflow-wrap:anywhere"></b></p><button id="copiarNovo">Copiar código</button>
+<form id="busca" style="display:flex;gap:8px;margin:18px 0 12px"><input id="q" required aria-label="Código do pedido" placeholder="Cole o código aqui" style="margin:0;min-width:0"><button class="cheio" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></button></form>
+<p id="erro" role="status"></p>
+<button class="cheio" id="entrar" disabled style="width:100%">Acompanhar meu pedido</button></section>
+<main hidden>
+<section class="row"><div><p class="mute">Código do pedido</p><b id="codigo"></b></div><button id="copiar" data-msg="Código copiado.">Copiar código</button></section>
+<section>
+ <div class="row"><div><h1 id="titulo">Meu pedido</h1><p class="mute" id="data"></p></div><button data-msg="Canal de atendimento: em breve.">Preciso de ajuda</button></div>
+</section>
+<section class="row">
+ <div><h2 style="margin:0">Nota fiscal</h2><p class="mute">Baixe o PDF ou o XML da sua compra.</p></div>
+ <b class="mute">Em breve</b>
+</section>
+<section>
+ <div class="duas">
+  <div class="box"><h2>Dados do cliente</h2><b id="cnome"></b><p class="mute"><span id="mail"></span><br><span id="ccpf"></span><br><span id="cfone"></span></p></div>
+  <div class="box"><h2>Dados de entrega</h2><b id="erua"></b><p class="mute" id="eresto" style="white-space:pre-line"></p></div>
+ </div>
+ <div class="valores">
+  <p class="row"><span class="mute">Subtotal</span><span id="sub"></span></p>
+  <p class="row"><span class="mute">Frete</span><span>Calculado no pagamento</span></p>
+  <p class="row total">Total dos produtos<span class="ok" id="total"></span></p>
+ </div>
+</section>
+<section><h2>Forma de pagamento</h2><div class="box"><b id="metodo"></b><p class="mute">Aguardando confirmação do pagamento.</p></div></section>
+<section>
+ <h2>Entrega</h2>
+ <ol>
+  <li><i>1</i>Em preparação</li>
+  <li><i>2</i>Pronto para coleta</li>
+  <li><i>3</i>Em trânsito</li>
+  <li><i>4</i>Saiu para entrega</li>
+  <li><i>5</i>Entregue</li>
+ </ol>
+ <div id="itens"></div>
+ <p class="mute">Transportadora, rastreio e prazo: em breve.</p>
+ <div class="row" style="margin-top:12px"><button id="ver" aria-expanded="false">Ver histórico de rastreio</button><button class="cheio" data-msg="Rastreio: em breve.">Rastrear entrega</button></div>
+ <div id="logs" class="box" hidden></div>
+</section>
+</main>
+<div id="aviso" role="status" hidden></div>
+<script>
+let t;
+document.querySelectorAll('[data-msg]').forEach(b=>b.onclick=()=>{aviso.textContent=b.dataset.msg;aviso.hidden=false;clearTimeout(t);t=setTimeout(()=>aviso.hidden=true,3000)});
+ver.onclick=()=>{logs.hidden=!logs.hidden;ver.setAttribute('aria-expanded',!logs.hidden);ver.textContent=logs.hidden?'Ver histórico de rastreio':'Ocultar histórico'};
+
+const main=document.querySelector('main');let atual='';
+// Pedido salvo pelo checkout neste aparelho (chave: carbox-pedido)
+let pedido=null;try{pedido=JSON.parse(localStorage.getItem('carbox-pedido'))}catch(e){}
+if(!pedido||!Array.isArray(pedido.items))pedido=null;
+const reais=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function el(tag,texto,classe){const e=document.createElement(tag);if(texto)e.textContent=texto;if(classe)e.className=classe;return e}
+function preencher(){
+ const c=pedido.customer||{},quando=new Date(pedido.createdAt).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+ titulo.textContent='Pedido '+pedido.code;data.textContent=quando;
+ cnome.textContent=c.nome||'Nome não informado';mail.textContent=c.email||'E-mail não informado';ccpf.textContent=c.cpf?'CPF: '+c.cpf:'';cfone.textContent=c.telefone||'';
+ erua.textContent=[c.rua,c.numero].filter(Boolean).join(', ')||'Endereço não informado';
+ eresto.textContent=[c.complemento,c.bairro,[c.cidade,(c.uf||'').toUpperCase()].filter(Boolean).join('/'),c.cep&&'CEP '+c.cep].filter(Boolean).join('\n');
+ const soma=pedido.items.reduce((t,i)=>t+i.price*i.quantity,0);sub.textContent=total.textContent=reais(soma);
+ metodo.textContent=pedido.method;logs.textContent=quando+': pedido registrado';
+ itens.replaceChildren(...pedido.items.map(i=>{const linha=el('div','','item'),foto=el('img'),info=el('div');foto.src=i.image;foto.alt=i.name;info.append(el('b',i.name));if(i.variant)info.append(el('p',i.variant,'mute'));info.append(el('p',reais(i.price)+', quantidade '+i.quantity,'mute'));linha.append(foto,info,el('b','Aguardando pagamento','mute'));return linha}));
+}
+function inicio(){atual=pedido?pedido.code:'';novo.textContent=atual||'Nenhum pedido neste aparelho';copiarNovo.hidden=!pedido;q.value='';erro.textContent='';entrar.disabled=true;main.hidden=true;sair.hidden=true;login.hidden=false;if(pedido)preencher()}
+q.oninput=()=>{entrar.disabled=true;erro.textContent=''};
+busca.onsubmit=e=>{e.preventDefault();const ok=!!atual&&q.value.trim().toUpperCase()===atual;entrar.disabled=!ok;erro.textContent=ok?'Código encontrado.':'Código não encontrado.'};
+entrar.onclick=()=>{codigo.textContent=atual;login.hidden=true;main.hidden=false;sair.hidden=false};
+copiarNovo.onclick=()=>{const falhou=()=>erro.textContent='Selecione o código para copiar.';navigator.clipboard?navigator.clipboard.writeText(atual).then(()=>erro.textContent='Código copiado.',falhou):falhou()};
+sair.onclick=inicio;inicio();
+copiar.addEventListener('click',()=>{navigator.clipboard?.writeText(codigo.textContent).catch(()=>{aviso.textContent='Selecione o código para copiar.'})});
+</script></body></html>
